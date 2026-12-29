@@ -1,9 +1,10 @@
+import Navbar from '@/components/Navbar';
 import React from 'react';
 
-export default function ComponentName() {
+export default function page() {
   return (
     <div>
-      
+      <Navbar/>
     </div>
   );
 }
