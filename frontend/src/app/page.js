@@ -1,9 +1,9 @@
-import React from "react";
+import React from 'react';
 
-export default function page() {
+export default function ComponentName() {
   return (
     <div>
-      <h2>Hello World</h2>
+      
     </div>
   );
 }
