@@ -11,9 +11,9 @@ export default function Navbar() {
 
       <div>
         <Link href="#home">Home</Link>
-        <Link href="#about">Home</Link>
-        <Link href="#rooms">Home</Link>
-        <Link href="#contact">Home</Link>
+        <Link href="#about">About</Link>
+        <Link href="#rooms">Rooms</Link>
+        <Link href="#contact">Contact</Link>
         
       </div>
     </nav>
