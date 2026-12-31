@@ -6,6 +6,7 @@ const createNewUser = async (data) => {
     "INSERT INTO users (username, email, password) VALUES (?, ?, ?)",
     [username, email, password],
   );
+  return result
 };
 
 const showMyData = async (userId) => {
@@ -28,6 +29,7 @@ const changePassword = async (newPassword, userId) => {
     "UPDATE users SET password = ? WHERE id = ?",
     [newPassword, userId],
   );
+  return result
 };
 
 export default {
