@@ -1,0 +1,38 @@
+import db from "../config/db.js";
+
+const createNewUser = async (data) => {
+  const { username, email, password } = data;
+  const [result] = await db.execute(
+    "INSERT INTO users (username, email, password) VALUES (?, ?, ?)",
+    [username, email, password],
+  );
+};
+
+const showMyData = async (userId) => {
+  const [rows] = await db.query(
+    "SELECT username, email, role, created_at FROM users where id = ?",
+    [userId],
+  );
+  return rows[0];
+};
+
+const showAllUser = async () => {
+  const [rows] = await db.query(
+    "SELECT username, email, role, created_at FROM users",
+  );
+  return rows;
+};
+
+const changePassword = async (newPassword, userId) => {
+  const [result] = await db.execute(
+    "UPDATE users SET password = ? WHERE id = ?",
+    [newPassword, userId],
+  );
+};
+
+export default {
+  createNewUser,
+  showAllUser,
+  showMyData,
+  changePassword,
+};
