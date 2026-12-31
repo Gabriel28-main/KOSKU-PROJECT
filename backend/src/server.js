@@ -10,6 +10,7 @@ const host = process.env.host;
 
 app.use(express.json());
 app.use(cors());
+
 app.use("/", (req, res) => {
   return res.status(200).json({
     success: true,
@@ -18,5 +19,5 @@ app.use("/", (req, res) => {
 });
 
 app.listen(port, () => {
-  console.log(`server berjalan di http://${host}:${port}`)
+  console.log(`server berjalan di http://${host}:${port}`);
 });
