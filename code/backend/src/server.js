@@ -2,7 +2,7 @@ import express from "express";
 import cors from "cors";
 import { configDotenv } from "dotenv";
 
-import authRouter from './router/authRouter.js'
+import authRouter from "./router/authRouter.js";
 
 configDotenv();
 
@@ -12,7 +12,7 @@ const host = process.env.host;
 
 app.use(express.json());
 app.use(cors());
-// 
+//
 // app.use("/", (req, res) => {
 //   return res.status(200).json({
 //     success: true,
@@ -20,7 +20,7 @@ app.use(cors());
 //   });
 // });
 
-app.use('/api/auth', authRouter)
+app.use("/api/auth", authRouter);
 
 app.listen(port, () => {
   console.log(`server berjalan di http://${host}:${port}`);
