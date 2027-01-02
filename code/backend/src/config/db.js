@@ -1,4 +1,4 @@
-import mysql, { Connection } from "mysql2";
+import mysql from "mysql2";
 import { configDotenv } from "dotenv";
 
 configDotenv();
