@@ -10,7 +10,7 @@ const pool = mysql.createPool({
   database: process.env.DB_NAME,
   waitForConnections: true,
   connectionLimit: 10,
-  queueLimit: 0,
+  queueLimit: 0
 });
 
 const db = pool.promise();
@@ -20,7 +20,7 @@ pool.getConnection((err, connection) => {
     console.log(`berhasil terhubung ke ${process.env.DB_NAME}`);
     connection.release();
   } else {
-    console.log(`terjadi error: ${err}`);
+    console.log(`terjadi error pada database: ${err}`);
   }
 });
 

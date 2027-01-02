@@ -6,7 +6,7 @@ const createNewUser = async (data) => {
     "INSERT INTO users (username, email, password) VALUES (?, ?, ?)",
     [username, email, password],
   );
-  return result
+  return result;
 };
 
 const showMyData = async (userId) => {
@@ -19,7 +19,7 @@ const showMyData = async (userId) => {
 
 const showAllUser = async () => {
   const [rows] = await db.query(
-    "SELECT username, email, role, created_at FROM users",
+    "SELECT * FROM users",
   );
   return rows;
 };
@@ -29,7 +29,23 @@ const changePassword = async (newPassword, userId) => {
     "UPDATE users SET password = ? WHERE id = ?",
     [newPassword, userId],
   );
-  return result
+  return result;
+};
+
+const findByEmail = async (email) => {
+  const [rows] = await db.query(
+    "SELECT * FROM users WHERE email = ?",
+    [email],
+  );
+  return rows[0];
+};
+
+const findByUsername = async (username) => {
+  const [rows] = await db.query(
+    "SELECT * FROM users WHERE username = ?",
+    [username],
+  );
+  return rows[0];
 };
 
 export default {
@@ -37,4 +53,6 @@ export default {
   showAllUser,
   showMyData,
   changePassword,
+  findByEmail,
+  findByUsername,
 };
