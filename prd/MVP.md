@@ -10,6 +10,28 @@ Kosku project is a project where me as the ideaman wants to take the opportunity
 2. CRUD the Room data
 3.
 
+### MVP Spesific Feature Description
+
+#### CRUD ROOM DATA
+
+1. CREATE ROOM :
+
+- create room criteria :
+  - data must contain :
+    - room_number :
+      - data type: varchar(20)
+      - format : `${Building Name/shortname/Code}-{room_id}`
+        - example : _**GA-001**_
+
+    - room_type :
+      - data type: enum('standard', 'deluxe', 'premium')
+
+    -price_per_month :
+      - data type : int
+
+    - description :
+      - data type : text 
+
 ## HOPE
 
 yeah, this the minimum vailable product or feature that i should make. i hope at the next step, i could add more feature.
